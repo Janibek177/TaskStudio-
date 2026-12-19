@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskStudio</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="splash" id="splash">
+    <div class="logo-box">
+      <img src="icon.png" alt="TaskStudio">
+    </div>
+    <h2>TaskStudio</h2>
+  </div>
+
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="icon.png" alt="TaskStudio">
+        </div>
+        <div>
+          <h1 id="tTitle">TaskStudio</h1>
+          <p id="counter">0 активных</p>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="badge" id="doneCount">0%</div>
+        <button class="icon-btn gear" id="openSettings">⚙</button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="searchInput" class="search" placeholder="Поиск задач...">
+      <div class="tabs" id="statusTabs">
+        <button class="tab active" data-status="all" id="tabAll">Все</button>
+        <button class="tab" data-status="active" id="tabActive">В работе</button>
+        <button class="tab" data-status="done" id="tabDone">Готово</button>
+      </div>
+    </div>
+
+    <div class="cats" id="catTabs">
+      <button class="chip active" data-cat="all" id="catAll">Все</button>
+      <button class="chip" data-cat="work" id="catWork">Работа</button>
+      <button class="chip" data-cat="study" id="catStudy">Учёба</button>
+      <button class="chip" data-cat="code" id="catCode">Код</button>
+      <button class="chip" data-cat="personal" id="catPersonal">Личное</button>
+    </div>
+
+    <div class="grid" id="taskList"></div>
+  </div>
+
+  <button class="add-btn" id="openModal">+</button>
+
+  <div class="overlay" id="taskOverlay">
+    <div class="modal">
+      <h2 id="modalTitle">Новая задача</h2>
+      <form id="taskForm">
+        <input type="hidden" id="editId">
+        <input type="text" id="titleInput" placeholder="Название задачи" required>
+        <div class="row">
+          <select id="catInput">
+            <option value="work" id="optWork">Работа</option>
+            <option value="study" id="optStudy">Учёба</option>
+            <option value="code" id="optCode">Код</option>
+            <option value="personal" id="optPersonal">Личное</option>
+          </select>
+          <select id="prioInput">
+            <option value="high" id="optHigh">Высокий</option>
+            <option value="medium" id="optMedium" selected>Средний</option>
+            <option value="low" id="optLow">Низкий</option>
+          </select>
+        </div>
+        <input type="date" id="dateInput">
+        <div class="actions">
+          <button type="button" class="btn-sec" id="closeModal">Отмена</button>
+          <button type="submit" class="btn-main" id="saveBtn">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay" id="settingsOverlay">
+    <div class="modal">
+      <h2 id="setTitle">Настройки</h2>
+      <div class="set-group">
+        <label id="themeLabel">Тема</label>
+        <div class="seg">
+          <button type="button" class="seg-btn active" data-theme="dark" id="themeDark">Тёмная</button>
+          <button type="button" class="seg-btn" data-theme="light" id="themeLight">Светлая</button>
+        </div>
+      </div>
+      <div class="set-group">
+        <label id="langLabel">Язык</label>
+        <div class="seg">
+          <button type="button" class="seg-btn active" data-lang="ru">RU</button>
+          <button type="button" class="seg-btn" data-lang="en">EN</button>
+          <button type="button" class="seg-btn" data-lang="uz">UZ</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn-main" id="closeSettings">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
